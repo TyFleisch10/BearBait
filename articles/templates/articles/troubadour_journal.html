@@ -1,0 +1,31 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    {% if entry %}
+    <div class="card shadow-lg border-0 article-detail" style="background-color: var(--secondary-red); color: #fff;">
+        <div class="card-body p-5">
+
+            <h1 class="card-title mb-4 text-center">{{ entry.title }}</h1>
+
+            {# Constrain images inside content #}
+            <div class="lead" style="max-width: 632px; margin: auto;">
+                {{ entry.content|safe }}
+            </div>
+
+            {% if entry.link %}
+                <div class="text-center mt-3">
+                    <a href="{{ entry.link }}" class="btn btn-light" target="_blank">Read More</a>
+                </div>
+            {% endif %}
+
+            <hr class="my-4 border-light">
+            <small class="d-block text-center">Published on {{ entry.date_published }}</small>
+
+        </div>
+    </div>
+    {% else %}
+    <p>No entries have been published yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    {% if report %}
+    <div class="card shadow-lg border-0 article-detail" style="background-color: var(--secondary-red); color: #fff;">
+        <div class="card-body p-5">
+
+            <h1 class="card-title mb-4 text-center">{{ report.title }}</h1>
+
+            {# Constrain images inside content #}
+            <div class="lead" style="max-width: 632px; margin: auto;">
+                {{ report.content|safe }}
+            </div>
+
+            {% if report.link %}
+                <div class="text-center mt-3">
+                    <a href="{{ report.link }}" class="btn btn-light" target="_blank">Read More</a>
+                </div>
+            {% endif %}
+
+            <hr class="my-4 border-light">
+            <small class="d-block text-center">Published on {{ report.date_published }}</small>
+
+        </div>
+    </div>
+    {% else %}
+    <p>No reports have been published yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

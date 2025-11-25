@@ -1,0 +1,19 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="article-detail shadow">
+        <h2 class="mb-3 text-center">{{ report.title }}</h2>
+
+        <p class="lead text-start">{{ report.content|safe }}</p>
+
+        {% if report.link %}
+            <div class="text-center mt-3">
+                <a href="{{ report.link }}" class="btn btn-primary" target="_blank">Read Full Story</a>
+            </div>
+        {% endif %}
+
+        <small class="text-muted d-block text-center mt-3">Published on {{ report.date_published }}</small>
+    </div>
+</div>
+{% endblock %}

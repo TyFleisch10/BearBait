@@ -1,0 +1,33 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <!-- Hero Section: Image left, Info right -->
+    <div class="row align-items-center mb-5">
+        <!-- Left: Image -->
+        <div class="col-md-5 text-center mb-4 mb-md-0">
+            <img src="/media/images/Bj.jpg" alt="Bryan Jeppesen"
+                 class="img-fluid rounded-circle shadow"
+                 style="width: 18rem; height: auto;">
+        </div>
+
+        <!-- Right: Name and Title -->
+        <div class="col-md-7 text-center text-md-start">
+            <h1 class="display-5 fw-bold mb-3">Bryan Jeppesen</h1>
+            <p class="lead text-muted">
+                Editor-in-Chief of Bear-Bait Newsletter
+            </p>
+        </div>
+    </div>
+
+    <!-- Contact Links Section -->
+    <div class="text-center">
+        <h2 class="mb-4">Connect with Bryan</h2>
+        <div class="d-flex flex-column align-items-center gap-3">
+            <a href="#" class="fs-5 text-decoration-none text-dark">📧 Email</a>
+            <a href="#" class="fs-5 text-decoration-none text-dark">🐻 Instagram</a>
+            <a href="#" class="fs-5 text-decoration-none text-dark">🪶 Substack</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

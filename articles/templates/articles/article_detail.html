@@ -1,0 +1,11 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="article-detail text-center shadow">
+        <h2 class="mb-3">{{ article.title }}</h2>
+        <div class="lead text-start">{{ article.content|safe }}</div>
+        <small class="text-muted d-block mt-3">Published on {{ article.date_published }}</small>
+    </div>
+</div>
+{% endblock %}

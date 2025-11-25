@@ -1,0 +1,44 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+<div class="container my-5">
+
+    <div class="text-center mb-4">
+        <img src="/media/images/Bear.webp" alt="Bear Icon" class="img-fluid" style="max-width: 200px;">
+    </div>
+
+    <h1 class="text-center mb-4">The Old Ephraim Sessions</h1>
+
+    {% if sessions %}
+        <div class="row">
+            {% for session in sessions %}
+                <div class="col-md-4 mb-4">
+                    <a href="{% url 'ephraim_detail' session.id %}" style="text-decoration: none;">
+
+                        <div class="card shadow h-100">
+
+                            <img src="{{ session.get_thumbnail|default:'/media/images/Bear.webp' }}" class="card-img-top" alt="{{ session.title }}">
+
+                            <div class="card-body text-center">
+                                <h5 class="card-title">{{ session.title }}</h5>
+                                <p class="card-text">{{ session.date_published }}</p>
+                            </div>
+
+                        </div>
+
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <div class="card shadow-lg border-0" style="background-color:#8b1e1e; color:white;">
+            <div class="card-body p-5 text-center">
+                <h1 class="card-title mb-4">The Old Ephraim Sessions</h1>
+                <p class="lead">No sessions available yet.</p>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

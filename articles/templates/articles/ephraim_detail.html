@@ -1,0 +1,27 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="article-detail shadow text-center">
+        <h2 class="mb-3">{{ session.title }}</h2>
+
+        <div class="lead text-start">{{ session.description|safe }}</div>
+
+        {# ✔ FIX #1: Check drive_url, not embed_url #}
+        {% if session.drive_url %}
+            <div class="video-container my-3">
+                <iframe
+                    src="{{ session.embed_url }}"
+                    width="100%"
+                    height="480"
+                    allow="autoplay"
+                    allowfullscreen
+                    style="border:none;">
+                </iframe>
+            </div>
+        {% endif %}
+
+        <small class="text-muted d-block mt-3">Published on {{ session.date_published }}</small>
+    </div>
+</div>
+{% endblock %}

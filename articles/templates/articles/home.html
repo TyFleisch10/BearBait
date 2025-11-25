@@ -1,0 +1,100 @@
+{% extends 'articles/base.html' %}
+
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+
+    <!-- Hero Section -->
+    <div class="hero-section text-center mb-5">
+        <h1 class="mb-4 hero-title">Welcome to Bear-Bait Newsletter</h1>
+        <img src="/media/images/Bear.webp" alt="Bear Icon" class="img-fluid hero-img">
+        <p class="hero-subtitle">Your source for outdoor adventures, music insights, and legendary stories.</p>
+    </div>
+
+    <div class="row g-5 home-mobile-order"> <!-- Wrapper for mobile ordering -->
+
+        <!-- Left column (Troubadour Journal + editor) -->
+        <div class="col-md-3 d-flex flex-column gap-5 troubadour-block">
+
+            <!-- Troubadour Journal card -->
+            <a href="{% url 'troubadour_journal' %}" class="text-decoration-none">
+                <div class="card shadow-sm text-center rounded-4 section-card"
+                     style="background-image: url('{{ sections.1.image }}');">
+                    <div class="overlay-text">
+                        <h5 class="card-title">{{ sections.1.title }}</h5>
+                        <p class="card-text">Commentary on music, film, and art</p>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Editor picture -->
+            <div class="text-center editor-block">
+                <img src="/media/images/Bj.jpg" alt="Editor" class="img-fluid rounded-circle shadow editor-img">
+            </div>
+
+        </div>
+
+        <!-- Center column (main featured article) -->
+        <div class="col-md-6 d-flex justify-content-center featured-article-block">
+            {% if article %}
+            <a href="{% url 'article_detail' article.pk %}" class="text-decoration-none w-100">
+                <div class="featured-article-wrapper">
+                    <div class="card shadow-lg featured-article rounded-4" style="border: 4px solid var(--secondary-red);">
+                        <div class="featured-article-overlay">
+                            <h2 class="card-title">{{ article.title }}</h2>
+                            {% if article.image %}
+                            <img src="{{ article.image.url }}" alt="{{ article.title }}" class="img-fluid">
+                            {% endif %}
+                            <small class="card-footer">Published on {{ article.date_published }}</small>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% else %}
+            <a href="{% url 'article_list' %}" class="text-decoration-none w-100">
+                <div class="featured-article-wrapper">
+                    <div class="card shadow-lg featured-article d-flex align-items-center justify-content-center rounded-4" style="border: 4px solid var(--secondary-red);">
+                        <div class="featured-article-overlay text-center">
+                            <h2 class="card-title">No Articles Yet</h2>
+                            <p class="card-text">Check back soon for the latest newsletter.</p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- Right column (Rangers Report top + Old Ephraim bottom) -->
+        <div class="col-md-3 d-flex flex-column gap-5 rangers-ephraim-block">
+
+            <!-- Rangers Report card -->
+            <a href="{% url 'rangers_report' %}" class="text-decoration-none">
+                <div class="card shadow-sm text-center rounded-4 section-card"
+                     style="background-image: url('{{ sections.0.image }}');">
+                    <div class="overlay-text">
+                        <h5 class="card-title">{{ sections.0.title }}</h5>
+                        <p class="card-text">Insights from the great outdoors</p>
+                    </div>
+                </div>
+            </a>
+
+        <!-- Old Ephraim card -->
+        <a href="{% url 'old_ephraim' %}" class="text-decoration-none">
+            <div
+                class="card shadow-sm text-center rounded-4 section-card"
+                style="background-image: url('{{ sections.2.object.get_thumbnail|default:"/static/default-thumbnail.jpg" }}');"
+            >
+                <div class="overlay-text">
+                    <h5 class="card-title">{{ sections.2.title }}</h5>
+                    <p class="card-text">The legend of the giant grizzly</p>
+                </div>
+            </div>
+        </a>
+
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}
