@@ -23,8 +23,8 @@ RUN pip install --upgrade pip && \
 # Copy project files
 COPY . /code
 
-# Expose port 8000 for Fly.io
-EXPOSE 8000
+# Expose port 8080 for Fly.io
+EXPOSE 8080
 
 # Run Gunicorn with 2 workers
-CMD ["gunicorn", "--bind", ":8000", "--workers", "2", "BearBait.wsgi"]
+CMD ["gunicorn", "--bind", ":8080", "--workers", "2", "BearBait.wsgi"]
